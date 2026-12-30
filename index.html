@@ -128,21 +128,28 @@
 
 <button class="music-btn" id="musicBtn">🔊 Музыка</button>
 
-<!-- Экран 1: заставка с фото -->
+<!-- Экран 1 -->
 <div class="screen" id="screen1">
   <img src="photo.jpg" alt="Мы" class="photo">
   <h1>С Новым годом, моя грязнулька ❄️</h1>
   <p>Когда ты не дебил — то бывает и выглядишь не как ненавистный робот.</p>
-  <button id="goBtn">Перейти к поздравлению 💌</button>
+  <button id="goBtn1">Перейти к поздравлению 💌</button>
 </div>
 
-<!-- Экран 2: поздравление -->
+<!-- Экран 2 -->
 <div class="screen hidden" id="screen2">
+  <img src="photo2.jpg" alt="Ещё мы" class="photo">
   <h1>Любимая ❤️</h1>
-  <p>Этот год был особенным, потому что в нём была ты.<br>
-  Спасибо за каждый день, за смех, за тепло и за то, что ты рядом.</p>
-  <p>Пусть следующий год принесёт нам ещё больше счастья,<br>
-  ярких моментов и исполнения желаний.</p>
+  <p>Бывает и кровью плюёшься, а бывает — изо рта не воняет.</p>
+  <button id="goBtn2">Дальше 💌</button>
+  <button id="backBtn2" style="margin-top:24px; background:rgba(255,255,255,0.15); box-shadow:none;">← Назад</button>
+</div>
+
+<!-- Экран 3 -->
+<div class="screen hidden" id="screen3">
+  <img src="photo3.jpg" alt="Ты" class="photo">
+  <h1>Босс KFC 🍗</h1>
+  <p>Иногда ты босс KFC, но всё равно тощая дурында.</p>
   <div class="heart">❤️</div>
 
   <button id="secretBtn">💌 Открыть признание</button>
@@ -152,7 +159,7 @@
     Люблю тебя. С Новым годом! 🎄✨</p>
   </div>
 
-  <button id="backBtn" style="margin-top:24px; background:rgba(255,255,255,0.15); box-shadow:none;">← Назад</button>
+  <button id="backBtn3" style="margin-top:24px; background:rgba(255,255,255,0.15); box-shadow:none;">← Назад</button>
 </div>
 
 <audio id="bgMusic" loop>
@@ -172,19 +179,20 @@ for (let i = 0; i < 70; i++) {
   document.body.appendChild(s);
 }
 
-// Переход между экранами
-const screen1 = document.getElementById('screen1');
-const screen2 = document.getElementById('screen2');
+// Экраны
+const s1 = document.getElementById('screen1');
+const s2 = document.getElementById('screen2');
+const s3 = document.getElementById('screen3');
 
-document.getElementById('goBtn').addEventListener('click', () => {
-  screen1.classList.add('hidden');
-  screen2.classList.remove('hidden');
-});
+function showScreen(target) {
+  [s1, s2, s3].forEach(s => s.classList.add('hidden'));
+  target.classList.remove('hidden');
+}
 
-document.getElementById('backBtn').addEventListener('click', () => {
-  screen2.classList.add('hidden');
-  screen1.classList.remove('hidden');
-});
+document.getElementById('goBtn1').addEventListener('click', () => showScreen(s2));
+document.getElementById('goBtn2').addEventListener('click', () => showScreen(s3));
+document.getElementById('backBtn2').addEventListener('click', () => showScreen(s1));
+document.getElementById('backBtn3').addEventListener('click', () => showScreen(s2));
 
 // Секретное признание
 document.getElementById('secretBtn').addEventListener('click', () => {
