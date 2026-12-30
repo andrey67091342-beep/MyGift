@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>С Новым годом, любимая! ❄️</title>
+<title>С Новым годом, моя грязнулька ❄️</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -18,7 +18,7 @@
     padding: 20px;
     position: relative;
   }
-  .card {
+  .screen {
     text-align: center;
     padding: 40px 30px;
     background: rgba(255,255,255,0.08);
@@ -31,10 +31,11 @@
     position: relative;
     z-index: 2;
   }
+  .hidden { display: none; }
   h1 {
     font-size: 2em;
     color: #ffd700;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     line-height: 1.3;
   }
   p {
@@ -109,7 +110,7 @@
   @media (max-width: 480px) {
     h1 { font-size: 1.6em; }
     p { font-size: 1em; }
-    .card { padding: 30px 20px; }
+    .screen { padding: 30px 20px; }
   }
 </style>
 </head>
@@ -117,8 +118,15 @@
 
 <button class="music-btn" id="musicBtn">🔊 Музыка</button>
 
-<div class="card">
-  <h1>С Новым годом, любимая! ❄️</h1>
+<!-- Экран 1: заставка -->
+<div class="screen" id="screen1">
+  <h1>С Новым годом, моя грязнулька ❄️</h1>
+  <button id="goBtn">Перейти к поздравлению 💌</button>
+</div>
+
+<!-- Экран 2: поздравление -->
+<div class="screen hidden" id="screen2">
+  <h1>Любимая ❤️</h1>
   <p>Этот год был особенным, потому что в нём была ты.<br>
   Спасибо за каждый день, за смех, за тепло и за то, что ты рядом.</p>
   <p>Пусть следующий год принесёт нам ещё больше счастья,<br>
@@ -131,10 +139,11 @@
     <p>Ты — самое лучшее, что случилось со мной.<br>
     Люблю тебя. С Новым годом! 🎄✨</p>
   </div>
+
+  <button id="backBtn" style="margin-top:24px; background:rgba(255,255,255,0.15); box-shadow:none;">← Назад</button>
 </div>
 
 <audio id="bgMusic" loop>
-  <!-- Замени на свою музыку: положи music.mp3 в репозиторий -->
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
@@ -150,6 +159,20 @@ for (let i = 0; i < 70; i++) {
   s.style.animationDelay = Math.random() * 10 + 's';
   document.body.appendChild(s);
 }
+
+// Переход между экранами
+const screen1 = document.getElementById('screen1');
+const screen2 = document.getElementById('screen2');
+
+document.getElementById('goBtn').addEventListener('click', () => {
+  screen1.classList.add('hidden');
+  screen2.classList.remove('hidden');
+});
+
+document.getElementById('backBtn').addEventListener('click', () => {
+  screen2.classList.add('hidden');
+  screen1.classList.remove('hidden');
+});
 
 // Секретное признание
 document.getElementById('secretBtn').addEventListener('click', () => {
