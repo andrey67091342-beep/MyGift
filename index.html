@@ -32,10 +32,19 @@
     z-index: 2;
   }
   .hidden { display: none; }
+  .photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(255,215,0,0.7);
+    box-shadow: 0 0 30px rgba(255,215,0,0.35);
+    margin-bottom: 20px;
+  }
   h1 {
     font-size: 2em;
     color: #ffd700;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     line-height: 1.3;
   }
   p {
@@ -111,6 +120,7 @@
     h1 { font-size: 1.6em; }
     p { font-size: 1em; }
     .screen { padding: 30px 20px; }
+    .photo { width: 150px; height: 150px; }
   }
 </style>
 </head>
@@ -118,9 +128,12 @@
 
 <button class="music-btn" id="musicBtn">🔊 Музыка</button>
 
-<!-- Экран 1: заставка -->
+<!-- Экран 1: заставка с фото -->
 <div class="screen" id="screen1">
+  <img src="photo.jpg" alt="Мы" class="photo">
   <h1>С Новым годом, моя грязнулька ❄️</h1>
+  <p>Самый лучший человек в моей жизни.<br>
+  Спасибо, что ты рядом каждый день.</p>
   <button id="goBtn">Перейти к поздравлению 💌</button>
 </div>
 
